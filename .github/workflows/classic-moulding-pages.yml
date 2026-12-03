@@ -1,0 +1,58 @@
+name: Deploy Classic Mouldings to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'classic moulding/**'
+      - '.github/workflows/classic-moulding-pages.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: github-pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: 'classic moulding'
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/configure-pages@v5
+        id: pages
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: 'classic moulding/package-lock.json'
+      - run: npm ci
+      - run: npm run build
+        env:
+          NEXT_STATIC_EXPORT: 'true'
+          NEXT_PUBLIC_BASE_PATH: ${{ steps.pages.outputs.base_path }}/classic-moulding
+          NEXT_TELEMETRY_DISABLED: '1'
+      - name: Stage project under its public path
+        run: |
+          mkdir -p ../pages-artifact
+          mv out ../pages-artifact/classic-moulding
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: pages-artifact
+
+  deploy:
+    needs: build
+    permissions:
+      pages: write
+      id-token: write
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}classic-moulding/
+    steps:
+      - uses: actions/deploy-pages@v4
+        id: deployment

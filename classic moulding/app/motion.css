@@ -1,0 +1,133 @@
+@media (prefers-reduced-motion: no-preference) {
+  .hero h1 {
+    animation: hero-heading 680ms cubic-bezier(.22, .74, .28, 1) backwards;
+  }
+
+  .hero .eyebrow,
+  .hero-details {
+    animation: hero-copy-in 600ms cubic-bezier(.22, .74, .28, 1) 120ms backwards;
+  }
+
+  .hero-panorama {
+    animation: hero-photo-in 880ms cubic-bezier(.18, .7, .26, 1) 80ms backwards;
+  }
+
+  .hero-sample {
+    animation: hero-copy-in 520ms cubic-bezier(.22, .74, .28, 1) 370ms backwards;
+  }
+
+  .hero:focus-within :is(h1, .eyebrow, .hero-details, .hero-panorama, .hero-sample) {
+    animation: none;
+  }
+
+  @keyframes hero-heading {
+    from { opacity: .35; transform: translateY(13px); clip-path: inset(-16% -6% 62%); }
+    to { opacity: 1; transform: translateY(0); clip-path: inset(-16% -6% -35%); }
+  }
+
+  @keyframes hero-copy-in {
+    from { opacity: .24; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes hero-photo-in {
+    from { opacity: .65; clip-path: inset(17% 0 17% 0 round 0 clamp(26px, 5vw, 78px) 0 0); }
+    to { opacity: 1; clip-path: inset(0 round 0 clamp(26px, 5vw, 78px) 0 0); }
+  }
+}
+
+@supports (animation-timeline: view()) and (animation-range: cover 100dvh cover calc(100dvh + 300px)) {
+  @media (prefers-reduced-motion: no-preference) {
+    .scroll-story[data-scroll-ready] {
+      --turn-distance: clamp(350px, 62dvh, 650px);
+    }
+
+    .scroll-story[data-scroll-ready] .hero {
+      position: sticky;
+      inset-block-start: min(0px, calc(100dvh - var(--hero-height)));
+      z-index: 0;
+    }
+
+    .scroll-story[data-scroll-ready] .hero:has(:focus-visible) { z-index: 2; }
+
+    .scroll-story[data-scroll-ready] .chapter-book {
+      position: relative;
+      z-index: 1;
+      overflow-x: clip;
+    }
+
+    .scroll-story[data-scroll-ready] .collection {
+      position: sticky;
+      inset-block-start: calc(100dvh - var(--library-height));
+      min-height: 100dvh;
+      z-index: 1;
+    }
+
+    .scroll-story[data-scroll-ready] .collection:has(:focus-visible) { z-index: 3; }
+
+    .scroll-story[data-scroll-ready] .project-turn-track {
+      position: relative;
+      z-index: 2;
+      margin-top: -100dvh;
+      scroll-margin-top: calc(-1 * var(--turn-distance));
+      pointer-events: none;
+      view-timeline-name: --project-turn;
+      view-timeline-axis: block;
+      view-timeline-inset: 0;
+    }
+
+    /* The spacer provides the scroll distance while both chapters stay pinned. */
+    .scroll-story[data-scroll-ready] .project-turn-track::after {
+      content: "";
+      display: block;
+      height: var(--turn-distance);
+    }
+
+    .scroll-story[data-scroll-ready] .project-turn-stage {
+      position: sticky;
+      top: 0;
+      overflow: clip;
+    }
+
+    .scroll-story[data-scroll-ready] .projects {
+      min-height: 100dvh;
+      pointer-events: auto;
+      transform-origin: left center;
+      animation: project-chapter-turn auto linear both;
+      animation-timeline: --project-turn;
+      animation-range: cover 100dvh cover calc(100dvh + var(--turn-distance));
+    }
+
+    .scroll-story[data-scroll-ready] .project-turn-track:has(.projects :focus-visible) .projects {
+      animation: none;
+    }
+
+    @keyframes project-chapter-turn {
+      from {
+        transform: perspective(2400px) translateX(100%) rotateY(-46deg);
+        box-shadow: 0 0 0 transparent;
+      }
+      55% {
+        transform: perspective(2400px) translateX(45%) rotateY(-21deg);
+        box-shadow: -24px 0 46px rgb(27 22 16 / 20%);
+      }
+      to {
+        transform: perspective(2400px) translateX(0) rotateY(0);
+        box-shadow: 0 0 0 transparent;
+      }
+    }
+
+    .showroom-image { view-timeline-name: --showroom-entry; }
+    .showroom-image img {
+      animation: showroom-image-settle auto linear both;
+      animation-timeline: --showroom-entry;
+      animation-range: entry 0% cover 52%;
+    }
+
+    @keyframes showroom-image-settle {
+      from { transform: scale(1.13) translateY(-4%); }
+      to { transform: scale(1); }
+    }
+  }
+
+}
