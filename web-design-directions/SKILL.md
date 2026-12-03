@@ -61,4 +61,4 @@ Write these as a short working note or keep them in your reasoning. Then build t
 
 Give the model this file, the chosen recipe, and the brief plus asset paths. If it has no file access, paste them into its context. Add only the section needed for the next task. Use a [worked example and prompt](references/worked-examples.md) if it needs to see how the six decisions become a page. Ask for one page or a coherent set of related sections per pass when the context is limited.
 
-When incorporating more references, use the [reference intake guide](references/reference-intake.md).
+Browse the [reference images by number](references/image-index.md) when you need to see the originals. When incorporating more references, use the [reference intake guide](references/reference-intake.md).
